@@ -8,6 +8,8 @@ namespace StockSpace
 {
     internal static class Program
     {
+        internal static int? CurrentUserId { get; set; }
+
         /// <summary>
         /// The main entry point for the application.
         /// </summary>

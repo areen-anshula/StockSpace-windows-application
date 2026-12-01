@@ -1,8 +1,11 @@
 using System;
 using System.Collections.Generic;
+using System.Configuration;
 using System.Drawing;
+using System.Globalization;
 using System.Linq;
 using System.Windows.Forms;
+using MySql.Data.MySqlClient;
 
 namespace StockSpace
 {
@@ -18,13 +21,189 @@ namespace StockSpace
 
         public StoredGoods()
         {
-            goods = CreateSampleGoods();
-
             InitializeComponent();
             WindowState = FormWindowState.Maximized;
             DashboardNavigation.WireSectionPages(this, Transfer_Goods, Release_Goods, History, Reports, Settings);
+            subtitleLabel.Text = "Live stock records from the warehouse database.";
+            goods = LoadStoredGoods();
             PopulateGrid(goods);
             UpdateSummary();
+        }
+
+        public static void SaveReceivedGood(
+            string clientName,
+            string name,
+            string storage,
+            decimal volumePerItem,
+            int quantity,
+            DateTime receivedDate,
+            DateTime releaseDate)
+        {
+            var connectionString = ConfigurationManager.ConnectionStrings["StockSpaceDb"].ConnectionString;
+            using (var connection = new MySqlConnection(connectionString))
+            {
+                connection.Open();
+                using (var transaction = connection.BeginTransaction())
+                {
+                    var clientId = GetOrCreateClientId(connection, transaction, clientName);
+                    var storageId = GetStorageId(connection, transaction, storage);
+                    if (!Program.CurrentUserId.HasValue)
+                    {
+                        throw new InvalidOperationException(
+                            "No signed-in account ID is available. Sign in again before receiving goods.");
+                    }
+
+                    var stockId = GetNextId(connection, transaction, "stock", "Stock_ID");
+
+                    var sql = "INSERT INTO `stock` " +
+                        "(`Stock_ID`, `Stock_Name`, `Volume_Per_Item`, `Quantity`, `Received_Date`, `Released_Date`, `Storage_ID`, `Client_ID`, `User_ID`) " +
+                        "VALUES (@stockId, @name, @volume, @quantity, @receivedDate, @releaseDate, @storageId, @clientId, @userId)";
+
+                    using (var command = new MySqlCommand(sql, connection, transaction))
+                    {
+                        command.Parameters.Add("@stockId", MySqlDbType.Int32).Value = stockId;
+                        command.Parameters.Add("@name", MySqlDbType.VarChar).Value = name;
+                        command.Parameters.Add("@volume", MySqlDbType.Decimal).Value = volumePerItem;
+                        command.Parameters.Add("@quantity", MySqlDbType.Int32).Value = quantity;
+                        command.Parameters.Add("@receivedDate", MySqlDbType.Date).Value = receivedDate;
+                        command.Parameters.Add("@releaseDate", MySqlDbType.Date).Value = releaseDate;
+                        command.Parameters.Add("@storageId", MySqlDbType.Int32).Value = storageId;
+                        command.Parameters.Add("@clientId", MySqlDbType.Int32).Value = clientId;
+                        command.Parameters.Add("@userId", MySqlDbType.Int32).Value =
+                            Program.CurrentUserId.Value;
+
+                        command.ExecuteNonQuery();
+                    }
+
+                    transaction.Commit();
+                }
+            }
+        }
+
+        private static List<StoredGood> LoadStoredGoods()
+        {
+            var items = new List<StoredGood>();
+            var connectionString = ConfigurationManager.ConnectionStrings["StockSpaceDb"].ConnectionString;
+            using (var connection = new MySqlConnection(connectionString))
+            using (var command = new MySqlCommand(
+                "SELECT s.`Stock_ID`, s.`Stock_Name`, s.`Volume_Per_Item`, s.`Quantity`, " +
+                "s.`Received_Date`, s.`Released_Date`, st.`Storage_Name`, c.`Client_Name` " +
+                "FROM `stock` s " +
+                "LEFT JOIN `storage` st ON st.`Storage_ID` = s.`Storage_ID` " +
+                "LEFT JOIN `client` c ON c.`Client_ID` = s.`Client_ID` " +
+                "ORDER BY s.`Stock_ID` DESC",
+                connection))
+            {
+                connection.Open();
+                using (var reader = command.ExecuteReader())
+                {
+                    while (reader.Read())
+                    {
+                        var stockId = Convert.ToInt32(reader["Stock_ID"], CultureInfo.InvariantCulture);
+                        var volume = Convert.ToDecimal(reader["Volume_Per_Item"], CultureInfo.InvariantCulture);
+                        var receivedDate = Convert.ToDateTime(reader["Received_Date"], CultureInfo.InvariantCulture);
+                        var releaseDate = reader["Released_Date"] == DBNull.Value
+                            ? (DateTime?)null
+                            : Convert.ToDateTime(reader["Released_Date"], CultureInfo.InvariantCulture);
+
+                        items.Add(new StoredGood(
+                            "SKU-" + stockId.ToString(CultureInfo.InvariantCulture),
+                            Convert.ToString(reader["Stock_Name"], CultureInfo.CurrentCulture),
+                            "Received",
+                            reader["Storage_Name"] == DBNull.Value
+                                ? "Unknown storage"
+                                : Convert.ToString(reader["Storage_Name"], CultureInfo.CurrentCulture),
+                            Convert.ToInt32(reader["Quantity"], CultureInfo.InvariantCulture),
+                            "units",
+                            receivedDate,
+                            reader["Client_Name"] == DBNull.Value
+                                ? string.Empty
+                                : Convert.ToString(reader["Client_Name"], CultureInfo.CurrentCulture),
+                            volume,
+                            releaseDate));
+                    }
+                }
+            }
+
+            return items;
+        }
+
+        private static int GetOrCreateClientId(
+            MySqlConnection connection,
+            MySqlTransaction transaction,
+            string clientName)
+        {
+            using (var command = new MySqlCommand(
+                "SELECT `Client_ID` FROM `client` WHERE `Client_Name` = @clientName LIMIT 1",
+                connection,
+                transaction))
+            {
+                command.Parameters.Add("@clientName", MySqlDbType.VarChar).Value = clientName;
+                var existingId = command.ExecuteScalar();
+                if (existingId != null && existingId != DBNull.Value)
+                {
+                    return Convert.ToInt32(existingId, CultureInfo.InvariantCulture);
+                }
+            }
+
+            var clientId = GetNextId(connection, transaction, "client", "Client_ID");
+            using (var command = new MySqlCommand(
+                "INSERT INTO `client` (`Client_ID`, `Client_Name`) VALUES (@clientId, @clientName)",
+                connection,
+                transaction))
+            {
+                command.Parameters.Add("@clientId", MySqlDbType.Int32).Value = clientId;
+                command.Parameters.Add("@clientName", MySqlDbType.VarChar).Value = clientName;
+                command.ExecuteNonQuery();
+            }
+
+            return clientId;
+        }
+
+        private static int GetStorageId(
+            MySqlConnection connection,
+            MySqlTransaction transaction,
+            string storageName)
+        {
+            using (var command = new MySqlCommand(
+                "SELECT `Storage_ID` FROM `storage` WHERE `Storage_Name` = @storageName LIMIT 1",
+                connection,
+                transaction))
+            {
+                command.Parameters.Add("@storageName", MySqlDbType.VarChar).Value = storageName;
+                var result = command.ExecuteScalar();
+                if (result == null || result == DBNull.Value)
+                {
+                    throw new InvalidOperationException(
+                        "The selected storage was not found in the storage table.");
+                }
+
+                return Convert.ToInt32(result, CultureInfo.InvariantCulture);
+            }
+        }
+
+        private static int GetNextId(
+            MySqlConnection connection,
+            MySqlTransaction transaction,
+            string tableName,
+            string idColumn)
+        {
+            var sql = string.Format(
+                CultureInfo.InvariantCulture,
+                "SELECT COALESCE(MAX(`{0}`), 0) + 1 FROM `{1}`",
+                idColumn,
+                tableName);
+            using (var command = new MySqlCommand(sql, connection, transaction))
+            {
+                var nextId = Convert.ToInt64(command.ExecuteScalar(), CultureInfo.InvariantCulture);
+                if (nextId > int.MaxValue)
+                {
+                    throw new InvalidOperationException(
+                        "No more IDs are available for the " + tableName + " table.");
+                }
+
+                return checked((int)nextId);
+            }
         }
 
         private void InitializeScreen()
@@ -323,6 +502,9 @@ namespace StockSpace
             goodsGrid.Columns.Add("Unit", "UNIT");
             goodsGrid.Columns.Add("Status", "STATUS");
             goodsGrid.Columns.Add("LastReceived", "LAST RECEIVED");
+            goodsGrid.Columns.Add("Client", "CLIENT");
+            goodsGrid.Columns.Add("VolumePerItem", "VOLUME / ITEM");
+            goodsGrid.Columns.Add("ReleaseDate", "RELEASE DATE");
             goodsGrid.Columns["Sku"].FillWeight = 75F;
             goodsGrid.Columns["Item"].FillWeight = 130F;
             goodsGrid.Columns["Category"].FillWeight = 95F;
@@ -331,6 +513,9 @@ namespace StockSpace
             goodsGrid.Columns["Unit"].FillWeight = 55F;
             goodsGrid.Columns["Status"].FillWeight = 80F;
             goodsGrid.Columns["LastReceived"].FillWeight = 95F;
+            goodsGrid.Columns["Client"].FillWeight = 100F;
+            goodsGrid.Columns["VolumePerItem"].FillWeight = 85F;
+            goodsGrid.Columns["ReleaseDate"].FillWeight = 95F;
             goodsGrid.CellFormatting += GoodsGrid_CellFormatting;
             return goodsGrid;
         }
@@ -348,7 +533,12 @@ namespace StockSpace
                     item.Quantity,
                     item.Unit,
                     GetStatus(item.Quantity),
-                    item.LastReceived.ToString("MMM dd, yyyy"));
+                    item.LastReceived.ToString("MMM dd, yyyy"),
+                    string.IsNullOrEmpty(item.ClientName) ? "-" : item.ClientName,
+                    item.VolumePerItem.HasValue
+                        ? item.VolumePerItem.Value.ToString("0.###", CultureInfo.CurrentCulture)
+                        : "-",
+                    item.ReleaseDate.HasValue ? item.ReleaseDate.Value.ToString("MMM dd, yyyy") : "-");
             }
         }
 
@@ -361,7 +551,8 @@ namespace StockSpace
                  item.Name.IndexOf(query, StringComparison.OrdinalIgnoreCase) >= 0 ||
                  item.Sku.IndexOf(query, StringComparison.OrdinalIgnoreCase) >= 0 ||
                  item.Category.IndexOf(query, StringComparison.OrdinalIgnoreCase) >= 0 ||
-                 item.Storage.IndexOf(query, StringComparison.OrdinalIgnoreCase) >= 0) &&
+                 item.Storage.IndexOf(query, StringComparison.OrdinalIgnoreCase) >= 0 ||
+                 item.ClientName.IndexOf(query, StringComparison.OrdinalIgnoreCase) >= 0) &&
                 (selectedStatus == null || selectedStatus == "All statuses" ||
                  GetStatus(item.Quantity).Equals(selectedStatus, StringComparison.OrdinalIgnoreCase)));
 
@@ -442,22 +633,19 @@ namespace StockSpace
             Hide();
         }
 
-        private static List<StoredGood> CreateSampleGoods()
-        {
-            return new List<StoredGood>
-            {
-                new StoredGood("SKU-1001", "Packaging boxes", "Packaging", "Storage A", 240, "pcs", new DateTime(2026, 11, 24)),
-                new StoredGood("SKU-1002", "Protective gloves", "Safety", "Storage B", 86, "pairs", new DateTime(2026, 11, 23)),
-                new StoredGood("SKU-1003", "Stretch wrap", "Packaging", "Storage A", 8, "rolls", new DateTime(2026, 11, 20)),
-                new StoredGood("SKU-1004", "Pallet labels", "Supplies", "Storage C", 0, "packs", new DateTime(2026, 11, 18)),
-                new StoredGood("SKU-1005", "Shipping tape", "Packaging", "Storage B", 132, "rolls", new DateTime(2026, 11, 22)),
-                new StoredGood("SKU-1006", "Safety vests", "Safety", "Storage C", 6, "pcs", new DateTime(2026, 11, 19))
-            };
-        }
-
         private sealed class StoredGood
         {
-            public StoredGood(string sku, string name, string category, string storage, int quantity, string unit, DateTime lastReceived)
+            public StoredGood(
+                string sku,
+                string name,
+                string category,
+                string storage,
+                int quantity,
+                string unit,
+                DateTime lastReceived,
+                string clientName,
+                decimal? volumePerItem,
+                DateTime? releaseDate)
             {
                 Sku = sku;
                 Name = name;
@@ -466,6 +654,9 @@ namespace StockSpace
                 Quantity = quantity;
                 Unit = unit;
                 LastReceived = lastReceived;
+                ClientName = clientName;
+                VolumePerItem = volumePerItem;
+                ReleaseDate = releaseDate;
             }
 
             public string Sku { get; private set; }
@@ -475,6 +666,9 @@ namespace StockSpace
             public int Quantity { get; private set; }
             public string Unit { get; private set; }
             public DateTime LastReceived { get; private set; }
+            public string ClientName { get; private set; }
+            public decimal? VolumePerItem { get; private set; }
+            public DateTime? ReleaseDate { get; private set; }
         }
         private void resivegood_Click(object sender, EventArgs e)
         {

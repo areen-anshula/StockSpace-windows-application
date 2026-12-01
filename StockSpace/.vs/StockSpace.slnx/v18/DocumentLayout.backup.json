@@ -3,31 +3,39 @@
   "WorkspaceRootPath": "C:\\Users\\Adheesha117\\Desktop\\Visual Project\\StockSpace-windows-application\\StockSpace\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{778C1916-D083-4D9E-BC0C-138FDEBD1A1B}|StockSpace\\StockSpace.csproj|C:\\Users\\Adheesha117\\Desktop\\Visual Project\\StockSpace-windows-application\\StockSpace\\stockspace\\storedgoods.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{778C1916-D083-4D9E-BC0C-138FDEBD1A1B}|StockSpace\\StockSpace.csproj|solutionrelative:stockspace\\storedgoods.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{778C1916-D083-4D9E-BC0C-138FDEBD1A1B}|StockSpace\\StockSpace.csproj|C:\\Users\\Adheesha117\\Desktop\\Visual Project\\StockSpace-windows-application\\StockSpace\\stockspace\\storedgoods.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{778C1916-D083-4D9E-BC0C-138FDEBD1A1B}|StockSpace\\StockSpace.csproj|solutionrelative:stockspace\\storedgoods.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{778C1916-D083-4D9E-BC0C-138FDEBD1A1B}|StockSpace\\StockSpace.csproj|C:\\Users\\Adheesha117\\Desktop\\Visual Project\\StockSpace-windows-application\\StockSpace\\stockspace\\receivegood.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{778C1916-D083-4D9E-BC0C-138FDEBD1A1B}|StockSpace\\StockSpace.csproj|solutionrelative:stockspace\\receivegood.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{778C1916-D083-4D9E-BC0C-138FDEBD1A1B}|StockSpace\\StockSpace.csproj|C:\\Users\\Adheesha117\\Desktop\\Visual Project\\StockSpace-windows-application\\StockSpace\\stockspace\\receivegood.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{778C1916-D083-4D9E-BC0C-138FDEBD1A1B}|StockSpace\\StockSpace.csproj|solutionrelative:stockspace\\receivegood.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
     },
     {
       "AbsoluteMoniker": "D:0:0:{778C1916-D083-4D9E-BC0C-138FDEBD1A1B}|StockSpace\\StockSpace.csproj|C:\\Users\\Adheesha117\\Desktop\\Visual Project\\StockSpace-windows-application\\StockSpace\\stockspace\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{778C1916-D083-4D9E-BC0C-138FDEBD1A1B}|StockSpace\\StockSpace.csproj|solutionrelative:stockspace\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{778C1916-D083-4D9E-BC0C-138FDEBD1A1B}|StockSpace\\StockSpace.csproj|c:\\users\\adheesha117\\desktop\\visual project\\stockspace-windows-application\\stockspace\\stockspace\\receivegood.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
-      "RelativeMoniker": "D:0:0:{778C1916-D083-4D9E-BC0C-138FDEBD1A1B}|StockSpace\\StockSpace.csproj|solutionrelative:stockspace\\receivegood.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{778C1916-D083-4D9E-BC0C-138FDEBD1A1B}|StockSpace\\StockSpace.csproj|c:\\users\\adheesha117\\desktop\\visual project\\stockspace-windows-application\\stockspace\\stockspace\\form2.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "AbsoluteMoniker": "D:0:0:{778C1916-D083-4D9E-BC0C-138FDEBD1A1B}|StockSpace\\StockSpace.csproj|C:\\Users\\Adheesha117\\Desktop\\Visual Project\\StockSpace-windows-application\\StockSpace\\stockspace\\form2.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
       "RelativeMoniker": "D:0:0:{778C1916-D083-4D9E-BC0C-138FDEBD1A1B}|StockSpace\\StockSpace.csproj|solutionrelative:stockspace\\form2.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{778C1916-D083-4D9E-BC0C-138FDEBD1A1B}|StockSpace\\StockSpace.csproj|c:\\users\\adheesha117\\desktop\\visual project\\stockspace-windows-application\\stockspace\\stockspace\\dashboardp.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "AbsoluteMoniker": "D:0:0:{778C1916-D083-4D9E-BC0C-138FDEBD1A1B}|StockSpace\\StockSpace.csproj|C:\\Users\\Adheesha117\\Desktop\\Visual Project\\StockSpace-windows-application\\StockSpace\\stockspace\\dashboardp.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
       "RelativeMoniker": "D:0:0:{778C1916-D083-4D9E-BC0C-138FDEBD1A1B}|StockSpace\\StockSpace.csproj|solutionrelative:stockspace\\dashboardp.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{778C1916-D083-4D9E-BC0C-138FDEBD1A1B}|StockSpace\\StockSpace.csproj|c:\\users\\adheesha117\\desktop\\visual project\\stockspace-windows-application\\stockspace\\stockspace\\dashboardp.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{778C1916-D083-4D9E-BC0C-138FDEBD1A1B}|StockSpace\\StockSpace.csproj|C:\\Users\\Adheesha117\\Desktop\\Visual Project\\StockSpace-windows-application\\StockSpace\\stockspace\\dashboardp.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{778C1916-D083-4D9E-BC0C-138FDEBD1A1B}|StockSpace\\StockSpace.csproj|solutionrelative:stockspace\\dashboardp.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{778C1916-D083-4D9E-BC0C-138FDEBD1A1B}|StockSpace\\StockSpace.csproj|c:\\users\\adheesha117\\desktop\\visual project\\stockspace-windows-application\\stockspace\\stockspace\\form3.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "AbsoluteMoniker": "D:0:0:{778C1916-D083-4D9E-BC0C-138FDEBD1A1B}|StockSpace\\StockSpace.csproj|C:\\Users\\Adheesha117\\Desktop\\Visual Project\\StockSpace-windows-application\\StockSpace\\stockspace\\form3.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
       "RelativeMoniker": "D:0:0:{778C1916-D083-4D9E-BC0C-138FDEBD1A1B}|StockSpace\\StockSpace.csproj|solutionrelative:stockspace\\form3.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
     },
     {
@@ -46,7 +54,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 6,
+          "SelectedChildIndex": 1,
           "Children": [
             {
               "$type": "Bookmark",
@@ -54,7 +62,34 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 0,
+              "Title": "StoredGoods.cs",
+              "DocumentMoniker": "C:\\Users\\Adheesha117\\Desktop\\Visual Project\\StockSpace-windows-application\\StockSpace\\StockSpace\\StoredGoods.cs",
+              "RelativeDocumentMoniker": "StockSpace\\StoredGoods.cs",
+              "ToolTip": "C:\\Users\\Adheesha117\\Desktop\\Visual Project\\StockSpace-windows-application\\StockSpace\\StockSpace\\StoredGoods.cs",
+              "RelativeToolTip": "StockSpace\\StoredGoods.cs",
+              "ViewState": "AgIAAG8CAAAAAAAAAAAAwLEAAAAlAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-28T13:44:28.283Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "StoredGoods.cs [Design]",
+              "DocumentMoniker": "C:\\Users\\Adheesha117\\Desktop\\Visual Project\\StockSpace-windows-application\\StockSpace\\StockSpace\\StoredGoods.cs",
+              "RelativeDocumentMoniker": "StockSpace\\StoredGoods.cs",
+              "ToolTip": "C:\\Users\\Adheesha117\\Desktop\\Visual Project\\StockSpace-windows-application\\StockSpace\\StockSpace\\StoredGoods.cs [Design]",
+              "RelativeToolTip": "StockSpace\\StoredGoods.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-28T13:44:26.029Z",
+              "EditorCaption": " [Design]",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
               "Title": "Dashboardp.cs [Design]",
               "DocumentMoniker": "C:\\Users\\Adheesha117\\Desktop\\Visual Project\\StockSpace-windows-application\\StockSpace\\StockSpace\\Dashboardp.cs",
               "RelativeDocumentMoniker": "StockSpace\\Dashboardp.cs",
@@ -62,12 +97,11 @@
               "RelativeToolTip": "StockSpace\\Dashboardp.cs [Design]",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-28T11:12:10.275Z",
-              "EditorCaption": " [Design]",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 5,
               "Title": "Form2.cs [Design]",
               "DocumentMoniker": "C:\\Users\\Adheesha117\\Desktop\\Visual Project\\StockSpace-windows-application\\StockSpace\\StockSpace\\Form2.cs",
               "RelativeDocumentMoniker": "StockSpace\\Form2.cs",
@@ -75,12 +109,11 @@
               "RelativeToolTip": "StockSpace\\Form2.cs [Design]",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-28T11:04:37.57Z",
-              "EditorCaption": " [Design]",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 3,
               "Title": "receivegood.cs [Design]",
               "DocumentMoniker": "C:\\Users\\Adheesha117\\Desktop\\Visual Project\\StockSpace-windows-application\\StockSpace\\StockSpace\\receivegood.cs",
               "RelativeDocumentMoniker": "StockSpace\\receivegood.cs",
@@ -88,12 +121,11 @@
               "RelativeToolTip": "StockSpace\\receivegood.cs [Design]",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-28T10:57:21.039Z",
-              "EditorCaption": " [Design]",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 4,
               "Title": "Form1.cs",
               "DocumentMoniker": "C:\\Users\\Adheesha117\\Desktop\\Visual Project\\StockSpace-windows-application\\StockSpace\\StockSpace\\Form1.cs",
               "RelativeDocumentMoniker": "StockSpace\\Form1.cs",
@@ -102,26 +134,24 @@
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-28T10:51:22.864Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 2,
               "Title": "receivegood.cs",
               "DocumentMoniker": "C:\\Users\\Adheesha117\\Desktop\\Visual Project\\StockSpace-windows-application\\StockSpace\\StockSpace\\receivegood.cs",
               "RelativeDocumentMoniker": "StockSpace\\receivegood.cs",
               "ToolTip": "C:\\Users\\Adheesha117\\Desktop\\Visual Project\\StockSpace-windows-application\\StockSpace\\StockSpace\\receivegood.cs",
               "RelativeToolTip": "StockSpace\\receivegood.cs",
-              "ViewState": "AgIAAAYAAAAAAAAAAAAQwBkAAAAvAAAAAAAAAA==",
+              "ViewState": "AgIAAF4AAAAAAAAAAAAcwGcAAAANAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-28T10:34:10.282Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
+              "DocumentIndex": 8,
               "Title": "Form3.cs [Design]",
               "DocumentMoniker": "C:\\Users\\Adheesha117\\Desktop\\Visual Project\\StockSpace-windows-application\\StockSpace\\StockSpace\\Form3.cs",
               "RelativeDocumentMoniker": "StockSpace\\Form3.cs",
@@ -129,12 +159,11 @@
               "RelativeToolTip": "StockSpace\\Form3.cs [Design]",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-28T11:04:46.973Z",
-              "EditorCaption": " [Design]",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 7,
               "Title": "Dashboardp.cs",
               "DocumentMoniker": "C:\\Users\\Adheesha117\\Desktop\\Visual Project\\StockSpace-windows-application\\StockSpace\\StockSpace\\Dashboardp.cs",
               "RelativeDocumentMoniker": "StockSpace\\Dashboardp.cs",
@@ -143,12 +172,11 @@
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoBAAA3AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-28T11:12:15.235Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
+              "DocumentIndex": 9,
               "Title": "Form1.cs [Design]",
               "DocumentMoniker": "C:\\Users\\Adheesha117\\Desktop\\Visual Project\\StockSpace-windows-application\\StockSpace\\StockSpace\\Form1.cs",
               "RelativeDocumentMoniker": "StockSpace\\Form1.cs",
@@ -156,12 +184,11 @@
               "RelativeToolTip": "StockSpace\\Form1.cs [Design]",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-28T10:51:48.897Z",
-              "EditorCaption": " [Design]",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 8,
+              "DocumentIndex": 10,
               "Title": "Program.cs",
               "DocumentMoniker": "C:\\Users\\Adheesha117\\Desktop\\Visual Project\\StockSpace-windows-application\\StockSpace\\StockSpace\\Program.cs",
               "RelativeDocumentMoniker": "StockSpace\\Program.cs",
